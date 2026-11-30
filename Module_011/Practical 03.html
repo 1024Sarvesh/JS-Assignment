@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="validateEmail(event)">
+        <input type="email" id="email" placeholder="Enter Email">
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+
+     <!-- Validate email format in a registration form.  -->
+
+    <script>
+        function validateEmail(event) {
+            event.preventDefault();
+
+            let email = document.getElementById("email").value;
+            let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (pattern.test(email)) {
+                document.getElementById("message").innerText =
+                    "Valid Email!";
+            } else {
+                document.getElementById("message").innerText =
+                    "Invalid Email!";
+            }
+        }
+    </script>
+</body>
+</html>

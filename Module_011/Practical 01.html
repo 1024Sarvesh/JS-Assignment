@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    .class {
+        color: white;
+        font-family: 'Times New Roman', Times, serif;
+    }
+</style>
+
+<body>
+
+
+    <h1>Assignment</h1>
+    <p id="para">Hello World</p>
+    <button onclick="createPara()">Create Paragraph</button>
+    <button onclick="removePara()">Remove Paragraph</button>
+
+    <h2 id="count">0</h2>
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="togglePassword()">Show/Hide</button>
+
+    <button style="padding-top:5px; padding-left: 8px;" onclick="decrement()">-</button>
+    <button style="padding-top:5px; padding-left: 8px;" onclick="increment()">+</button>
+
+    <div id="container">
+        <h2>My WebPage</h2>
+        <button onclick="changeColor()">Change Background</button>
+    </div>
+
+
+    <textarea id="message" oninput="Character()"></textarea>
+
+    <p>Characters: <span id="count1">0</span></p>
+
+     <input type="text" id="name"
+           placeholder="Enter your name"
+           oninput="showValue()">
+
+    <h3 id="result"></h3>
+
+
+    <script>
+
+        // Select an HTML element using getElementById(). 
+        const PEl = document.getElementById('para')
+
+        //  Select an element using querySelector(). 
+
+        const NewPEl = document.querySelector('p')
+
+        // Select multiple elements using querySelectorAll().
+
+        const AllEl = document.querySelectorAll("p")
+
+        // Change the text of a heading using JavaScript. 
+
+        const H1El = document.querySelector("h1").innerText = "JavaScript Assignment"
+
+        // Change the background color of a webpage using JavaScript. 
+
+        const bgChange = document.body.style.backgroundColor = "pink"
+
+        // Change an element's CSS classes using classList.
+
+        const H1Class = document.querySelector('h1').classList.add("class")
+
+        //  Create a new paragraph using createElement(). 
+
+        function createPara() {
+            let p = document.createElement("p");
+            p.innerText = "This is a new paragraph.";
+            document.body.appendChild(p);
+        }
+
+
+        // Append a new element to a webpage. 
+
+
+        let p = document.createElement("p");
+        p.innerText = "Append in Div";
+        document.getElementById("container").appendChild(p)
+
+
+        // Remove an element from the DOM
+        function removePara() {
+
+            let p = document.getElementById("para");
+            p.remove();
+        }
+
+
+        // Create a button that changes the page background color. 
+
+        function changeColor() {
+            document.body.style.backgroundColor = "lightblue";
+        }
+
+
+        // Create a counter with increment and decrement buttons.
+
+        let num = 0;
+
+        function increment() {
+            num++;
+            document.getElementById("count").innerText = num;
+        }
+
+        function decrement() {
+            num--;
+            document.getElementById("count").innerText = num;
+        }
+
+        // Create a show/hide password feature. 
+
+        function togglePassword() {
+            let pass = document.getElementById("password");
+
+            if (pass.type === "password") {
+                pass.type = "text";
+            } else {
+                pass.type = "password";
+            }
+        }
+
+
+        //  Create a character counter for a textarea. 
+        function Character() {
+            let text = document.getElementById("message").value;
+            document.getElementById("count1").innerText = text.length;
+        }
+
+
+        //  Display the value of an input field while typing. 
+
+
+         function showValue() {
+            let value = document.getElementById("name").value;
+            document.getElementById("result").innerText = value;
+        }
+
+    </script>
+</body>
+
+</html>

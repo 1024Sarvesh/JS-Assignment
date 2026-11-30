@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <!-- Create a student registration form that saves records in LocalStorage.-->
+
+     <h2>Student Registration</h2>
+
+    <input id="name" placeholder="Student Name">
+    <input id="roll" placeholder="Roll Number">
+
+    <button onclick="saveStudent()">Save Student</button>
+
+    <ul id="list"></ul>
+
+    <script>
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+
+        function displayStudents() {
+            let list = document.getElementById("list");
+            list.innerHTML = "";
+
+            students.forEach(function(student) {
+                let li = document.createElement("li");
+                li.innerText = student.name + " - " + student.roll;
+                list.appendChild(li);
+            });
+        }
+
+        function saveStudent() {
+            let name = document.getElementById("name").value.trim();
+            let roll = document.getElementById("roll").value.trim();
+
+            if (name === "" || roll === "") {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            students.push({name: name, roll: roll});
+
+            localStorage.setItem("students", JSON.stringify(students));
+
+            document.getElementById("name").value = "";
+            document.getElementById("roll").value = "";
+
+            displayStudents();
+        }
+
+        displayStudents();
+    </script>
+</body>
+</html>

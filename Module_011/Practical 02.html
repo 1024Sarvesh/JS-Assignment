@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+ <h2>Student Details Form</h2>
+
+    <form onsubmit="showDetails(event)">
+        <input type="text" id="name" placeholder="Student Name" required>
+        <br><br>
+
+        <input type="number" id="roll" placeholder="Roll Number" required>
+        <br><br>
+
+        <input type="email" id="email" placeholder="Email" required>
+        <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="result"></p>
+
+
+    <form onsubmit="validateName(event)">
+        <input type="text" id="name1" placeholder="Enter Name">
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="message"></p>
+
+
+
+    <script>
+        // . Create a form that captures student details. 
+        function showDetails(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let roll = document.getElementById("roll").value;
+            let email = document.getElementById("email").value;
+
+            document.getElementById("result").innerText =
+                "Name: " + name + 
+                ", Roll No: " + roll +
+                ", Email: " + email;
+                event.reset()
+
+                
+        }
+
+
+//  Validate that a name field is not empty. 
+
+
+function validateName(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name1").value.trim();
+
+            if (name === "") {
+                document.getElementById("message").innerText =
+                    "Name cannot be empty!";
+            } else {
+                document.getElementById("message").innerText =
+                    "Valid Name!";
+            }
+        }
+
+    </script>
+</body>
+</html>

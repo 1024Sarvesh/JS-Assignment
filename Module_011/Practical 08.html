@@ -1,0 +1,46 @@
+<!-- Create an image gallery with next and previous buttons.  -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Image Gallery</h2>
+
+    <img id="gallery" width="300" height="200"
+         src="https://picsum.photos/id/10/300/200">
+
+    <br><br>
+
+    <button onclick="previousImage()">Previous</button>
+    <button onclick="nextImage()">Next</button>
+
+    <script>
+        let images = [
+            "https://picsum.photos/id/10/300/200",
+            "https://picsum.photos/id/20/300/200",
+            "https://picsum.photos/id/30/300/200"
+        ];
+
+        let index = 0;
+
+        function showImage() {
+            document.getElementById("gallery").src = images[index];
+        }
+
+        function nextImage() {
+            index = (index + 1) % images.length;
+            showImage();
+        }
+
+        function previousImage() {
+            index = (index - 1 + images.length) % images.length;
+            showImage();
+        }
+    </script>
+</body>
+</html>

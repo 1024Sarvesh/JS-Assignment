@@ -1,0 +1,31 @@
+ <!-- Create a dropdown that dynamically changes displayed content.  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Select a Subject</h2>
+
+    <select id="subject" onchange="showContent()">
+        <option value="">Select Subject</option>
+        <option value="JavaScript">JavaScript</option>
+        <option value="Python">Python</option>
+        <option value="Java">Java</option>
+    </select>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function showContent() {
+            let subject = document.getElementById("subject").value;
+
+            document.getElementById("result").innerText =
+                subject ? "You selected " + subject : "";
+        }
+    </script>
+</body>
+</html>
