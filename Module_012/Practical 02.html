@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .card {
+        border: 1px solid gray;
+        padding: 15px;
+        margin: 10px;
+        width: 250px;
+        display: inline-block;
+        border-radius: 8px;
+    }
+</style>
+
+<body>
+
+    <!-- Display API data inside an HTML table.  -->
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>City</th>
+            </tr>
+        </thead>
+
+        <tbody id="userTable"></tbody>
+    </table>
+
+
+    <!-- Display API data using dynamically generated cards.  -->
+
+    <div id="Cards"></div>
+
+
+
+
+    <script>
+        // Fetch a list of users from https://jsonplaceholder.typicode.com/users. 
+
+
+        async function getUsers() {
+            try {
+                let response = await fetch(
+                    "https://jsonplaceholder.typicode.com/users"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch users");
+                }
+
+                let users = await response.json();
+
+                console.log(users);
+
+
+                let table = document.getElementById("userTable");
+
+                table.innerHTML = users.map(user => `
+            <tr>
+                <td>${user.id}</td>
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td>${user.address.city}</td>
+            </tr>
+        `).join("");
+
+                let container = document.getElementById("Cards");
+
+                container.innerHTML = users.map(user => `
+            <div class="card">
+                <h3>${user.name}</h3>
+                <p>Email: ${user.email}</p>
+                <p>Phone: ${user.phone}</p>
+                <p>City: ${user.address.city}</p>
+            </div>
+        `).join("");
+            } catch (error) {
+                console.log(error.message);
+            }
+        }
+
+        getUsers();
+    </script>
+</body>
+
+</html>

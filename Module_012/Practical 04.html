@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // Fetch a single user using a dynamic ID. 
+
+
+        async function UserById(id) {
+            try {
+                let response = await fetch(
+                    `https://jsonplaceholder.typicode.com/users/${id}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("User not found");
+                }
+
+                let user = await response.json();
+
+                console.log(user);
+
+            } catch (error) {
+                console.log(error.message);
+            }
+        }
+
+        UserById(1);
+        UserById(2);
+
+
+
+        //  Create a POST request to submit a new post to JSONPlaceholder and display the response. 
+
+
+        async function createPost() {
+            try {
+                let response = await fetch(
+                    "https://jsonplaceholder.typicode.com/posts",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            title: "Hello World",
+                            body: "I am Welcome Into the Browser",
+                            userId: 1
+                        })
+                    }
+                );
+
+                let data = await response.json();
+
+                console.log("Post created:", data);
+
+            } catch (error) {
+                console.log(error.message);
+            }
+        }
+
+        createPost();
+
+
+
+        //  Demonstrate PUT and PATCH requests using JSONPlaceholder. 
+
+
+        async function updatePost() {
+            let response = await fetch(
+                "https://jsonplaceholder.typicode.com/posts/1",
+                {
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        id: 1,
+                        title: "Hello World My Friends",
+                        body: "I am Welcome Into the we Applications",
+                        userId: 1
+                    })
+                }
+            );
+
+            let data = await response.json();
+
+            console.log("PUT Response:", data);
+        }
+
+        updatePost();
+
+
+
+
+        async function patchPost() {
+            let response = await fetch(
+                "https://jsonplaceholder.typicode.com/posts/1",
+                {
+                    method: "PATCH",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        title: "Hello World My Friends welcome in the my Assignment "
+                    })
+                }
+            );
+
+            let data = await response.json();
+
+            console.log("PATCH Response:", data);
+        }
+
+        patchPost();
+
+
+        // Demonstrate a DELETE request using JSONPlaceholder. 
+
+
+        async function deletePost() {
+            try {
+                let response = await fetch(
+                    "https://jsonplaceholder.typicode.com/posts/1",
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Delete failed");
+                }
+
+                console.log("Post deleted successfully!");
+
+            } catch (error) {
+                console.log(error.message);
+            }
+        }
+
+        deletePost();
+    </script>
+</body>
+
+</html>
