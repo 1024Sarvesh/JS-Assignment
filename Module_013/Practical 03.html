@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input
+    type="text"
+    id="search"
+    placeholder="Search products..."
+>
+    <script>
+function debounce(callback, delay) {
+    let timer;
+
+    return function (...args) {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+            callback.apply(this, args);
+        }, delay);
+    };
+}
+
+const products = [
+    "Apple",
+    "Banana",
+    "Orange",
+    "Mango",
+    "Pineapple",
+    "Grapes"
+];
+
+function searchProducts(query) {
+    const result = products.filter(product =>
+        product.toLowerCase().includes(query.toLowerCase())
+    );
+
+    console.log(result);
+    
+}
+
+const debouncedSearch = debounce(searchProducts, 500);
+
+const searchInput = document.getElementById("search");
+
+searchInput.addEventListener("input", function () {
+    debouncedSearch(this.value);
+});
+    </script>
+</body>
+</html>
